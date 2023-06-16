@@ -1,8 +1,8 @@
 " Fanuc TP file type plugin for Vim
 " Language: Fanuc TP
-" Maintainer: Patrick Meiser-Knosowski <knosowski@graeff.de>
+" Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 1.0.0
-" Last Change: 19. Feb 2021
+" Last Change: 16. Jun 2023
 "
 " Suggestions of improvement are very welcome. Please email me!
 "
@@ -25,6 +25,9 @@ setlocal suffixesadd+=.PE
 
 nnoremap <silent><buffer> <leader>dc :%s/\(LBL\)\@<![\[,]\d\+\zs:[^\]]*//g<CR>
 let b:undo_ftplugin = "setlocal sua<"
+
+let b:match_ignorecase = 1
+let b:match_words = '\<IF\>.*:\<ELSE\>.*:\<ENDIF\>.*'
 
 let &cpo = s:keepcpo
 unlet s:keepcpo
