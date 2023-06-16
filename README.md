@@ -17,15 +17,15 @@ This vim bundle adds syntax highlighting for FANUC's TP programming language.
 
         $ mkdir -p ~/.vim/bundle
         $ cd ~/.vim/bundle
-        $ git clone https://github.com/onerobotics/vim-tp.git
+        $ git clone https://github.com/KnoP-01/vim-tp.git
 
 - OR use [vundle](https://github.com/gmarik/vundle), adding this line to your `~/.vimrc`:
 
-        Bundle 'onerobotics/vim-tp'
+        Bundle 'KnoP-01/vim-tp'
 
 - OR use git submodules:
 
-        $ git submodule add https://github.com/onerobotics/vim-tp.git bundle/vim-tp
+        $ git submodule add https://github.com/KnoP-01/vim-tp.git bundle/vim-tp
         $ git submodule init
 
 ## License ##
