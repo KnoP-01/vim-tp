@@ -27,7 +27,8 @@ nnoremap <silent><buffer> <leader>dc :%s/\(LBL\)\@<![\[,]\d\+\zs:[^\]]*//g<CR>
 let b:undo_ftplugin = "setlocal sua<"
 
 let b:match_ignorecase = 1
-let b:match_words = '\<IF\>.*:\<ELSE\>.*:\<ENDIF\>.*'
+let b:match_words = '\<IF\>.*:\<ELSE\>.*:\<ENDIF\>.*,'
+\ . '\<FOR\>.*:\<ENDFOR\>.*'
 
 let &cpo = s:keepcpo
 unlet s:keepcpo
