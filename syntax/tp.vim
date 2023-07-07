@@ -127,7 +127,7 @@ hi def link tpDelimiter Delimiter
 " Item comment
 " mod by Knosowski, anything but [ and ] is a valid comment char
 " syn match       tpItemComment       /:[a-zA-Z0-9 ]\+/ contained
-" mod by Knosowski, add contains=@spell here
+" mod by Lindstrom, add contains=@spell here
 syn match       tpItemComment       /:[^\[\]]\+/ contains=@spell contained
 " mod by Knosowski, it's a comment, isn't it?
 " hi def link     tpItemComment       Function
