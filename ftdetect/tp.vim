@@ -1,7 +1,7 @@
 " Fanuc TP file type detection for Vim
 " Language: Fanuc TP
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
-" Version: 1.0.0
+" Version: 1.0.1
 " Last Change: 31. Dec 2026
 " Credits:
 "
@@ -11,10 +11,8 @@
 let s:keepcpo= &cpo
 set cpo&vim
 
-au BufNewFile,BufRead \c*.ls setf tp
-
-au! BufRead \c*.ls call <SID>TPAutoCorrCfgLineEnding()
-au! BufRead \c*.pe call <SID>TPAutoCorrCfgLineEnding()
+au! BufNewFile *.ls\c,*.pe\c setf tp
+au! BufRead    *.ls\c,*.pe\c call <SID>TPAutoCorrCfgLineEnding()
 
 if !exists("*<SID>TPAutoCorrCfgLineEnding()")
   function <SID>TPAutoCorrCfgLineEnding()
