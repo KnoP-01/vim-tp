@@ -2,7 +2,7 @@
 " Language: Fanuc TP
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 1.0.0
-" Last Change: 29. Apr 2021
+" Last Change: 31. Dec 2026
 " Credits:
 "
 " Suggestions of improvement are very welcome. Please email me!
@@ -13,10 +13,9 @@ set cpo&vim
 
 au BufNewFile,BufRead \c*.ls setf tp
 
-augroup tpftdetect
-  au! filetypedetect BufRead \c*.ls call <SID>TPAutoCorrCfgLineEnding()
-  au! filetypedetect BufRead \c*.pe call <SID>TPAutoCorrCfgLineEnding()
-augroup END
+au! BufRead \c*.ls call <SID>TPAutoCorrCfgLineEnding()
+au! BufRead \c*.pe call <SID>TPAutoCorrCfgLineEnding()
+
 if !exists("*<SID>TPAutoCorrCfgLineEnding()")
   function <SID>TPAutoCorrCfgLineEnding()
     setf tp
