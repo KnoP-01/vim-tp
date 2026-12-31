@@ -2,7 +2,7 @@
 " Language: Fanuc TP
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
 " Version: 1.0.0
-" Last Change: 16. Jun 2023
+" Last Change: 17. Apr 2026
 "
 " Suggestions of improvement are very welcome. Please email me!
 "
@@ -22,6 +22,8 @@ setlocal suffixesadd+=.ls
 setlocal suffixesadd+=.LS
 setlocal suffixesadd+=.pe
 setlocal suffixesadd+=.PE
+setlocal suffixesadd+=.kl
+setlocal suffixesadd+=.KL
 
 nnoremap <silent><buffer> <leader>dc :%s/\(LBL\)\@<![\[,]\d\+\zs:[^\]]*//g<CR>
 let b:undo_ftplugin = "setlocal sua<"
