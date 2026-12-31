@@ -1,8 +1,8 @@
 " Fanuc TP file type plugin for Vim
 " Language: Fanuc TP
 " Maintainer: Patrick Meiser-Knosowski <knosowski@graeffrobotics.de>
-" Version: 1.0.0
-" Last Change: 17. Apr 2026
+" Version: 1.0.1
+" Last Change: 31. Dec 2026
 "
 " Suggestions of improvement are very welcome. Please email me!
 "
@@ -24,13 +24,15 @@ setlocal suffixesadd+=.pe
 setlocal suffixesadd+=.PE
 setlocal suffixesadd+=.kl
 setlocal suffixesadd+=.KL
+let b:undo_ftplugin = "setlocal sua< | "
 
 nnoremap <silent><buffer> <leader>dc :%s/\(LBL\)\@<![\[,]\d\+\zs:[^\]]*//g<CR>
-let b:undo_ftplugin = "setlocal sua<"
+let b:undo_ftplugin .= "silent! nunmap <buffer> <leader>dc| " " No space before |! Otherwise Vim would search for a mapping with a space at the end.
 
 let b:match_ignorecase = 1
 let b:match_words = '\<IF\>.*:\<ELSE\>.*:\<ENDIF\>.*,'
 \ . '\<FOR\>.*:\<ENDFOR\>.*'
+let b:undo_ftplugin .= "unlet! b:match_ignorecase b:match_words"
 
 let &cpo = s:keepcpo
 unlet s:keepcpo
